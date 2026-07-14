@@ -1,6 +1,11 @@
 # Midnight Hour - MIDI Visualizer Project
 
-## main components:
+
+## video link: 
+[Midnight Hour - a DELTARUNE medley](https://www.youtube.com/watch?v=hDqcQIf4drc)
+
+
+### main components:
 
 `midi_mesh_gen.gd`
 
