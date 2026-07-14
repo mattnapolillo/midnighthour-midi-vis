@@ -1,0 +1,629 @@
+[gd_scene format=3 uid="uid://2nqxom4gl4mf"]
+
+[ext_resource type="PackedScene" uid="uid://cvdx6x7jwbsju" path="res://models/Door/Door.glb" id="1_2y0f4"]
+[ext_resource type="PackedScene" uid="uid://1ko4jxqrk870" path="res://models/Candle/Candle.glb" id="2_1dwli"]
+[ext_resource type="Material" uid="uid://dn20b3kecaqwi" path="res://models/Candle/Candle.tres" id="3_icnur"]
+[ext_resource type="Material" uid="uid://bislj7qx0qcet" path="res://models/Candle/Light iron.tres" id="4_1kaqy"]
+[ext_resource type="Material" uid="uid://cunmhnlpiiwyd" path="res://models/Candle/Flame.tres" id="5_3h3om"]
+[ext_resource type="PackedScene" uid="uid://b1shmpmlpxke1" path="res://models/Hammer Globe/HammerGlobe.glb" id="6_8ly1h"]
+[ext_resource type="Script" uid="uid://xtk0p21jpnkl" path="res://scripts/light_flicker.gd" id="6_icnur"]
+[ext_resource type="Material" uid="uid://b6wb388iyhfua" path="res://models/Hammer Globe/Dust.tres" id="7_58ai6"]
+[ext_resource type="Script" uid="uid://drjhgqvh8hmrm" path="res://scripts/delayed_animation.gd" id="8_8ly1h"]
+[ext_resource type="Material" uid="uid://b2c2g85jagv0l" path="res://models/Hammer Globe/BrushedMetal.tres" id="8_wv8cw"]
+[ext_resource type="Shader" uid="uid://cis1k15klfyfp" path="res://models/Hammer Globe/GlobeGlass.tres" id="9_4tixg"]
+[ext_resource type="Texture2D" uid="uid://did1ldiidrpji" path="res://models/Hammer Globe/Textures/OldManStatue.png" id="10_q50up"]
+[ext_resource type="Shader" uid="uid://gubhkren671j" path="res://models/Hammer Globe/Hammer.tres" id="11_ax7ch"]
+[ext_resource type="PackedScene" uid="uid://tsxq40j7uaii" path="res://models/Piano/PianoGroup.glb" id="12_aknng"]
+[ext_resource type="Material" uid="uid://du2vpbe2rpjjr" path="res://models/Piano/Book/BookPages.tres" id="13_4ja6g"]
+[ext_resource type="Material" uid="uid://dalpc8pabtsvt" path="res://models/Piano/Book/BookCover.tres" id="14_0e2lt"]
+[ext_resource type="Material" uid="uid://d36ird6r22nf1" path="res://models/Piano/KeysBlack.tres" id="15_0jtpg"]
+[ext_resource type="Material" uid="uid://daya4bix7p1d5" path="res://models/Piano/KeysWhite.tres" id="16_tdpav"]
+[ext_resource type="Material" uid="uid://dpbg5ygiffqo7" path="res://models/Piano/Paper.tres" id="17_ikgxs"]
+[ext_resource type="Material" uid="uid://54b2nag41ddu" path="res://models/Piano/Piano.tres" id="18_oigw7"]
+[ext_resource type="Script" uid="uid://c0mvxa06myw86" path="res://scripts/grid_layout.gd" id="19_w4vwh"]
+[ext_resource type="ArrayMesh" uid="uid://ceilinw7pdxsc" path="res://models/Bell/BellMesh.tres" id="20_00i7s"]
+[ext_resource type="Material" uid="uid://byvegre3f0hfi" path="res://models/Bell/Bells.tres" id="20_1dwli"]
+[ext_resource type="PackedScene" uid="uid://c0bc6cudr6bc6" path="res://models/Deltarune/Deltarune.glb" id="23_1kaqy"]
+[ext_resource type="Material" uid="uid://6eq620kpf00s" path="res://models/Deltarune/Deltarune.tres" id="24_3h3om"]
+
+[sub_resource type="Animation" id="Animation_58ai6"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hammer Globe:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-17.685448, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_wv8cw"]
+resource_name = "idle"
+length = 2.0000033
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hammer Globe:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(3, 3, 3),
+"points": PackedFloat32Array(-17.685448, -0.4, 0, 0.4, 0, -15.996559, -0.4, 0, 0.4, 0, -17.685448, -0.4, 0, 0.4, 0),
+"times": PackedFloat32Array(0, 1, 2.0000033)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4tixg"]
+_data = {
+&"RESET": SubResource("Animation_58ai6"),
+&"idle": SubResource("Animation_wv8cw")
+}
+
+[sub_resource type="Animation" id="Animation_q50up"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Piano Group:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-26.880657, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_ax7ch"]
+resource_name = "idle"
+length = 2.0000033
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Piano Group:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(3, 3, 3),
+"points": PackedFloat32Array(-26.880657, -0.4, 0, 0.4, 0, -25.741, -0.4, 0, 0.4, 0, -26.880657, -0.4, 0, 0.4, 0),
+"times": PackedFloat32Array(0, 1, 2.0000033)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aknng"]
+_data = {
+&"RESET": SubResource("Animation_q50up"),
+&"idle": SubResource("Animation_ax7ch")
+}
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_icnur"]
+frequency = 0.0165
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1kaqy"]
+seed = 4
+frequency = 0.0185
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3h3om"]
+seed = 8
+frequency = 0.0135
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a0rfs"]
+render_priority = 0
+shader = ExtResource("9_4tixg")
+shader_parameter/Texture2DParameter = ExtResource("10_q50up")
+shader_parameter/StatueEmission = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j7tbc"]
+render_priority = 0
+shader = ExtResource("11_ax7ch")
+
+[sub_resource type="Animation" id="Animation_3h3om"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_8ly1h"]
+resource_name = "on_ripple_laugh"
+length = 2.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HammerGlobeGroup/GlobeGlass:material_override:shader_parameter/StatueEmission")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2, 0, 0, 0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.033333335, 0.46325228, 2, -0.10000001, -0.087866664, 0, 0, 0.3021635, -0.099999994, 0.35146648, 0, 0, 1.3, -0.100000024, -0.043933332, 0, 0, 0.21917836, -0.099999964, 0.039051816, 0, 0, 0.7538941, -0.100000024, 0.0048814714, 0, 0, 0.30218068, -0.5333333, 0.015576333, 0, 0),
+"times": PackedFloat32Array(0, 0.26666668, 0.43333334, 0.6666667, 0.8666667, 1.1, 2)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_58ai6"]
+_data = {
+&"RESET": SubResource("Animation_3h3om"),
+&"on_ripple_laugh": SubResource("Animation_8ly1h")
+}
+
+[sub_resource type="Gradient" id="Gradient_a0rfs"]
+offsets = PackedFloat32Array(0.48441926, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wkwie"]
+gradient = SubResource("Gradient_a0rfs")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Animation" id="Animation_icnur"]
+resource_name = "bell_animation"
+length = 8.0
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Row1/MeshInstance3D:material_override:emission_energy_multiplier")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 3, 2),
+"points": PackedFloat32Array(0.1, -0.25, 0, 1.5, 0, 1, -1.5, 0, 1.5, 0, 0.1, -1.5, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 4, 8)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1kaqy"]
+_data = {
+&"bell_animation": SubResource("Animation_icnur")
+}
+
+[node name="3D Scene" type="Node3D" unique_id=1845248766 node_paths=PackedStringArray("anim_player")]
+transform = Transform3D(0.996471, 0, -0.083936915, 0, 1, 0, 0.083936915, 0, 0.996471, 0, 0, 0)
+script = ExtResource("8_8ly1h")
+anim_player = NodePath("Hammer Globe/AnimationPlayer")
+delay = 163.8
+anim_name = "on_ripple_laugh"
+
+[node name="HammerGlobeAnimator" type="AnimationPlayer" parent="." unique_id=1884565289]
+libraries/ = SubResource("AnimationLibrary_4tixg")
+autoplay = &"idle"
+speed_scale = 0.12
+
+[node name="PianoGroupAnimationPlayer" type="AnimationPlayer" parent="." unique_id=1284196581]
+libraries/ = SubResource("AnimationLibrary_aknng")
+autoplay = &"idle"
+speed_scale = 0.2
+
+[node name="Door" parent="." unique_id=1542141593 instance=ExtResource("1_2y0f4")]
+transform = Transform3D(0.79844314, 0.014269934, 0.04779935, -1.8626451e-09, 0.76656866, -0.22885005, -0.049883954, 0.2284047, 0.76507694, -6.152341, -20.181202, -72.95563)
+
+[node name="AreaLight3D" type="AreaLight3D" parent="Door" unique_id=1508175926]
+transform = Transform3D(0.99999803, 0.0017219962, 0.0010127175, -0.0019791913, 0.7851124, 0.6193502, 0.00027142162, -0.61935097, 0.7851142, -0.13189353, 8.056475, 5.995394)
+light_color = Color(0.5345001, 0.51, 1, 1)
+light_energy = 12.13
+area_range = 10.264
+area_attenuation = 1.579
+area_size = Vector2(18.305, 19.805)
+
+[node name="Candle" parent="." unique_id=1902549988 instance=ExtResource("2_1dwli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.101453, -27.936062, -60.177296)
+
+[node name="Candle" parent="Candle" index="0" unique_id=355728984]
+surface_material_override/0 = ExtResource("3_icnur")
+surface_material_override/1 = ExtResource("4_1kaqy")
+
+[node name="Flame" parent="Candle" index="1" unique_id=1279402375]
+transform = Transform3D(0.01855824, 0, 0, 0, 0.01855824, 0, 0, 0, 0.01855824, 0, 0.17142679, 0)
+material_override = ExtResource("5_3h3om")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Candle" unique_id=1229400049]
+transform = Transform3D(0.998054, 0, 0.062354967, 0, 1, 0, -0.062354967, 0, 0.998054, 0.015805937, 1.1584549, -0.0067806244)
+light_color = Color(1, 0.7293334, 0.42000002, 1)
+distance_fade_enabled = true
+distance_fade_length = 221.0
+omni_range = 16.0
+script = ExtResource("6_icnur")
+speed = 50.0
+noise = SubResource("FastNoiseLite_icnur")
+
+[node name="Candle2" parent="." unique_id=26500265 instance=ExtResource("2_1dwli")]
+transform = Transform3D(0.13288374, 0, 0.9911316, 0, 1, 0, -0.9911316, 0, 0.13288374, -12.479912, -27.936062, -60.177296)
+
+[node name="Candle" parent="Candle2" index="0" unique_id=355728984]
+surface_material_override/0 = ExtResource("3_icnur")
+surface_material_override/1 = ExtResource("4_1kaqy")
+
+[node name="Flame" parent="Candle2" index="1" unique_id=1279402375]
+transform = Transform3D(0.01855824, 0, 0, 0, 0.01855824, 0, 0, 0, 0.01855824, -8.849258e-09, 0, -0.34317943)
+material_override = ExtResource("5_3h3om")
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Candle2" unique_id=454541974]
+transform = Transform3D(0.19442713, 0, -0.980917, 0, 1, 0, 0.980917, 0, 0.19442713, -0.053778313, 1.1584549, 0.027172253)
+light_color = Color(1, 0.7293334, 0.42000002, 1)
+distance_fade_enabled = true
+distance_fade_length = 221.0
+omni_range = 16.0
+script = ExtResource("6_icnur")
+speed = 50.0
+noise = SubResource("FastNoiseLite_1kaqy")
+
+[node name="Candle3" parent="." unique_id=26075564 instance=ExtResource("2_1dwli")]
+transform = Transform3D(-0.8527659, 0, 0.52229327, 0, 1, 0, -0.52229327, 0, -0.8527659, 2.1876354, -27.936062, -60.177296)
+
+[node name="Candle" parent="Candle3" index="0" unique_id=355728984]
+surface_material_override/0 = ExtResource("3_icnur")
+surface_material_override/1 = ExtResource("4_1kaqy")
+
+[node name="Flame" parent="Candle3" index="1" unique_id=1279402375]
+transform = Transform3D(0.01855824, 0, 0, 0, 0.01855824, 0, 0, 0, 0.01855824, 0, 0, -0.40477183)
+material_override = ExtResource("5_3h3om")
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Candle3" unique_id=626296785]
+transform = Transform3D(-0.818539, 0, -0.57445115, 0, 1, 0, 0.57445115, 0, -0.818539, -0.052908733, 1.1584549, -0.047192305)
+light_color = Color(1, 0.7293334, 0.42000002, 1)
+distance_fade_enabled = true
+distance_fade_length = 221.0
+omni_range = 16.0
+script = ExtResource("6_icnur")
+speed = 50.0
+noise = SubResource("FastNoiseLite_3h3om")
+
+[node name="Hammer Globe" parent="." unique_id=1607211272 instance=ExtResource("6_8ly1h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.82593, -17.685448, -54.609165)
+
+[node name="Dust_001" parent="Hammer Globe/HammerGlobeGroup" parent_id_path=PackedInt32Array(1607211272, 66156264) index="0" unique_id=1151763370]
+material_override = ExtResource("7_58ai6")
+
+[node name="GlobeBase" parent="Hammer Globe/HammerGlobeGroup" parent_id_path=PackedInt32Array(1607211272, 66156264) index="1" unique_id=2028347552]
+material_override = ExtResource("8_wv8cw")
+
+[node name="GlobeGlass" parent="Hammer Globe/HammerGlobeGroup" parent_id_path=PackedInt32Array(1607211272, 66156264) index="2" unique_id=21850802]
+material_override = SubResource("ShaderMaterial_a0rfs")
+
+[node name="Hammer_001" parent="Hammer Globe/HammerGlobeGroup" parent_id_path=PackedInt32Array(1607211272, 66156264) index="3" unique_id=672794774]
+material_override = SubResource("ShaderMaterial_j7tbc")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Hammer Globe" unique_id=1908080557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2094784, 2.7648563, 7.3490715)
+light_color = Color(0.49411765, 0.4862745, 0.77254903, 1)
+omni_range = 23.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Hammer Globe" unique_id=1828245095]
+libraries/ = SubResource("AnimationLibrary_58ai6")
+
+[node name="Piano Group" parent="." unique_id=973721963 instance=ExtResource("12_aknng")]
+transform = Transform3D(-0.020469883, -0.09715481, 0.9045672, 0.26093018, 0.8661567, 0.098934054, -0.8715483, 0.26159787, 0.008374173, -34.757, -26.880657, -55.824)
+
+[node name="Book_001" parent="Piano Group/PianoGroupParent" parent_id_path=PackedInt32Array(973721963, 607013371) index="0" unique_id=1151117630]
+layers = 4
+surface_material_override/0 = ExtResource("13_4ja6g")
+surface_material_override/1 = ExtResource("14_0e2lt")
+
+[node name="Keys_Black" parent="Piano Group/PianoGroupParent" parent_id_path=PackedInt32Array(973721963, 607013371) index="1" unique_id=2030255434]
+layers = 4
+material_override = ExtResource("15_0jtpg")
+
+[node name="Keys_White" parent="Piano Group/PianoGroupParent" parent_id_path=PackedInt32Array(973721963, 607013371) index="2" unique_id=538520501]
+layers = 4
+material_override = ExtResource("16_tdpav")
+
+[node name="Paper0_Resting_001" parent="Piano Group/PianoGroupParent/PapersArmature_001" parent_id_path=PackedInt32Array(973721963, 993185975) index="0" unique_id=1868855802]
+transform = Transform3D(0.3303342, -0.21799578, 0.91834486, 0.22706005, 0.96274394, 0.1468603, -0.9161458, 0.16000643, 0.36752534, 5.4517226, -17.668888, 1.5843213)
+layers = 4
+material_override = ExtResource("17_ikgxs")
+
+[node name="Skeleton3D" parent="Piano Group/PianoGroupParent/PapersArmature_001" parent_id_path=PackedInt32Array(973721963, 993185975) index="1" unique_id=46433755]
+bones/1/rotation = Quaternion(-0.2722203, 0.3343703, 0.33437023, 0.83802706)
+bones/2/rotation = Quaternion(0.27314073, 0.007938493, 0.08418507, 0.9582505)
+bones/3/rotation = Quaternion(-0.11675386, 0.13101493, -0.049976952, 0.9832121)
+bones/4/rotation = Quaternion(0.5533239, -0.019067843, -0.2625955, 0.79026115)
+bones/5/rotation = Quaternion(0.043088548, 0.0013236392, 0.367564, 0.9289986)
+bones/6/rotation = Quaternion(0.20020442, -8.181984e-09, -0.36153993, 0.9106081)
+bones/7/position = Vector3(3.2045655, 5.722234, -2.6936743)
+bones/7/rotation = Quaternion(-0.28533837, 0.107283495, 0.13246037, 0.9431472)
+bones/8/rotation = Quaternion(0.16830097, 0.010944651, -0.143057, 0.97523826)
+bones/9/position = Vector3(-0.23243278, 9.316665, -0.513326)
+bones/9/rotation = Quaternion(0.08121235, 0.12242021, 0.132416, 0.98024684)
+bones/10/rotation = Quaternion(0.0972919, -0.114989094, -0.1987676, 0.96840245)
+bones/11/position = Vector3(-1.5940822, 8.028386, 2.1582441)
+bones/11/rotation = Quaternion(0.298762, 0.13368568, 0.10068518, 0.93953824)
+bones/12/rotation = Quaternion(0.15844606, -0.2004551, -0.15425833, 0.95441973)
+bones/13/position = Vector3(5.4183154, 1.074869, 2.900694)
+bones/13/rotation = Quaternion(0.6628223, 0.30667484, 0.023450473, 0.68269116)
+bones/14/rotation = Quaternion(-0.21431494, -0.0859712, 0.016742531, 0.97282976)
+bones/15/rotation = Quaternion(0.41247824, 4.1699856e-08, -0.19986638, 0.8887718)
+bones/16/rotation = Quaternion(0.83439296, 7.531266e-09, -0.3546685, 0.4218989)
+bones/17/rotation = Quaternion(0.75044006, 1.7996417e-08, -0.43763623, 0.49529207)
+bones/18/rotation = Quaternion(-0.5272233, -3.356796e-08, 0.77023983, -0.3588403)
+
+[node name="Paper1_Palm_001" parent="Piano Group/PianoGroupParent/PapersArmature_001/Skeleton3D" index="0" unique_id=1924017503]
+layers = 4
+material_override = ExtResource("17_ikgxs")
+
+[node name="Paper2_Thumb_001" parent="Piano Group/PianoGroupParent/PapersArmature_001/Skeleton3D" index="1" unique_id=1198800516]
+layers = 4
+material_override = ExtResource("17_ikgxs")
+
+[node name="Paper3_Index_001" parent="Piano Group/PianoGroupParent/PapersArmature_001/Skeleton3D" index="2" unique_id=860817061]
+layers = 4
+material_override = ExtResource("17_ikgxs")
+
+[node name="Paper4_Middle_001" parent="Piano Group/PianoGroupParent/PapersArmature_001/Skeleton3D" index="3" unique_id=316791372]
+layers = 4
+material_override = ExtResource("17_ikgxs")
+
+[node name="Paper5_Pinky_001" parent="Piano Group/PianoGroupParent/PapersArmature_001/Skeleton3D" index="4" unique_id=1432848872]
+layers = 4
+material_override = ExtResource("17_ikgxs")
+
+[node name="PaperFlying_005" parent="Piano Group/PianoGroupParent/PapersArmature_001/Skeleton3D" index="5" unique_id=1386483211]
+layers = 4
+material_override = ExtResource("17_ikgxs")
+
+[node name="PaperFlying_006" parent="Piano Group/PianoGroupParent/PapersArmature_001/Skeleton3D" index="6" unique_id=1381252618]
+layers = 4
+material_override = ExtResource("17_ikgxs")
+
+[node name="PaperFlying_007" parent="Piano Group/PianoGroupParent/PapersArmature_001/Skeleton3D" index="7" unique_id=566679470]
+layers = 4
+material_override = ExtResource("17_ikgxs")
+
+[node name="PaperFlying_008" parent="Piano Group/PianoGroupParent/PapersArmature_001/Skeleton3D" index="8" unique_id=818435340]
+layers = 4
+material_override = ExtResource("17_ikgxs")
+
+[node name="Piano_001" parent="Piano Group/PianoGroupParent" parent_id_path=PackedInt32Array(973721963, 607013371) index="4" unique_id=421901533]
+layers = 4
+material_override = ExtResource("18_oigw7")
+
+[node name="SheetMusic_001" parent="Piano Group/PianoGroupParent" parent_id_path=PackedInt32Array(973721963, 607013371) index="5" unique_id=1154368907]
+layers = 4
+material_override = ExtResource("17_ikgxs")
+
+[node name="AnimationPlayer" parent="Piano Group" index="1" unique_id=1345690285]
+autoplay = &"PapersArmatureAction"
+speed_scale = 0.7
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Piano Group" unique_id=1295371389]
+transform = Transform3D(1, 8.136035e-08, 1.616485e-15, -8.136035e-08, 1, 2.0340087e-08, 3.8391557e-17, -2.0340087e-08, 1, -6.4165306, 33.569534, -4.4946136)
+light_color = Color(0.7882353, 0.77254903, 1, 1)
+light_cull_mask = 4293918724
+omni_range = 30.645954
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Piano Group" unique_id=97321431]
+transform = Transform3D(0.92668283, -0.3389416, -0.16241169, 0.3156551, 0.4673022, 0.8258272, -0.20401187, -0.8165459, 0.5400295, 9.053005, 42.70069, -5.372162)
+layers = 4
+light_color = Color(0.4, 0.3529412, 0.827451, 1)
+light_energy = 0.585
+light_cull_mask = 4293918724
+sky_mode = 1
+
+[node name="AreaLight3D" type="AreaLight3D" parent="Piano Group" unique_id=1298039219]
+transform = Transform3D(-0.2358221, -0.16279423, 0.9580637, -0.033711527, 0.98664594, 0.15935302, -0.97121125, 0.005281172, -0.23816097, 24.597534, 22.86768, -7.647851)
+layers = 4
+light_color = Color(0.48229998, 0.48942846, 0.91, 1)
+light_energy = 16.0
+light_cull_mask = 4293918724
+distance_fade_enabled = true
+distance_fade_begin = 10.0
+distance_fade_length = 200.0
+area_range = 31.56
+area_size = Vector2(42.725143, 54.87457)
+area_texture = SubResource("GradientTexture2D_wkwie")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Piano Group" unique_id=2014504026]
+transform = Transform3D(0.096385464, -0.47550353, 0.87441754, 0.1955092, 0.8704384, 0.45178902, -0.97595394, 0.12741081, 0.17686287, 21.656147, 33.399426, 5.0090394)
+layers = 4
+light_color = Color(0.4181249, 0.41250002, 0.75, 1)
+light_energy = 3.725
+light_cull_mask = 4293918724
+spot_range = 31.709238
+spot_attenuation = 0.3
+
+[node name="Bells" type="Node3D" parent="." unique_id=947098863]
+transform = Transform3D(0.9970527, 0.0126622915, 0.075666875, 0, 0.9862856, -0.1650476, -0.07671903, 0.16456117, 0.98337877, -136.32945, -1.5518341, -151.8561)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Bells" unique_id=1363041736]
+libraries/ = SubResource("AnimationLibrary_1kaqy")
+autoplay = &"bell_animation"
+
+[node name="Row1" type="Node3D" parent="Bells" unique_id=168812124]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 12, 0, 3.0517578e-05)
+script = ExtResource("19_w4vwh")
+columns = 10
+x_spacing = 24.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bells/Row1" unique_id=207682143]
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bells/Row1" unique_id=634454226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Bells/Row1" unique_id=1214946855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Bells/Row1" unique_id=1440136781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Bells/Row1" unique_id=1390362051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Bells/Row1" unique_id=2127899367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Bells/Row1" unique_id=164550431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Bells/Row1" unique_id=1484694837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Bells/Row1" unique_id=1643928984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Bells/Row1" unique_id=1096776103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 216, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="Row2" type="Node3D" parent="Bells" unique_id=1827226504]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 24)
+script = ExtResource("19_w4vwh")
+columns = 10
+x_spacing = 24.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bells/Row2" unique_id=1314393283]
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bells/Row2" unique_id=1393313060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Bells/Row2" unique_id=744253682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Bells/Row2" unique_id=661383696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Bells/Row2" unique_id=977184929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Bells/Row2" unique_id=1482606663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Bells/Row2" unique_id=807390650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Bells/Row2" unique_id=456421021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Bells/Row2" unique_id=432422869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Bells/Row2" unique_id=1064992586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 216, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="Row3" type="Node3D" parent="Bells" unique_id=1579570091]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 12, 0, 48)
+script = ExtResource("19_w4vwh")
+columns = 10
+x_spacing = 24.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bells/Row3" unique_id=2079810188]
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Bells/Row3" unique_id=1473294376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Bells/Row3" unique_id=958296202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Bells/Row3" unique_id=314809812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Bells/Row3" unique_id=1929022923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Bells/Row3" unique_id=1333059561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Bells/Row3" unique_id=319228957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Bells/Row3" unique_id=1254779847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Bells/Row3" unique_id=1717111410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Bells/Row3" unique_id=654865699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 216, 0, 0)
+material_override = ExtResource("20_1dwli")
+mesh = ExtResource("20_00i7s")
+
+[node name="Deltarune" parent="." unique_id=1022098027 instance=ExtResource("23_1kaqy")]
+transform = Transform3D(0.84680563, 0, 0.0736221, 0, 0.85, 0, -0.0736221, 0, 0.84680563, -9.650847, 27.510468, -114.03796)
+
+[node name="Skeleton3D" parent="Deltarune/Deltarune Armature_001" parent_id_path=PackedInt32Array(1022098027, 1387687496) index="0" unique_id=1369878091]
+bones/1/position = Vector3(5.7122326, 3.0000339, 19.398947)
+bones/1/rotation = Quaternion(0.5000001, -0.4999995, 0.5000006, -0.49999973)
+bones/2/position = Vector3(-5.712266, 3.000033, 19.591)
+bones/3/position = Vector3(0.00218049, 3.0000222, 12.629205)
+bones/4/position = Vector3(5.1102124e-06, 2.9999924, -6.0185857)
+bones/6/rotation = Quaternion(-0.36035177, 0.60839653, 0.36035153, 0.6083971)
+
+[node name="Body_001" parent="Deltarune/Deltarune Armature_001/Skeleton3D" index="0" unique_id=1880784694]
+material_override = ExtResource("24_3h3om")
+
+[node name="DeltaDown_001" parent="Deltarune/Deltarune Armature_001/Skeleton3D" index="1" unique_id=1109075121]
+material_override = ExtResource("24_3h3om")
+
+[node name="DeltaUpL_001" parent="Deltarune/Deltarune Armature_001/Skeleton3D" index="2" unique_id=742667257]
+material_override = ExtResource("24_3h3om")
+
+[node name="DeltaUpR_001" parent="Deltarune/Deltarune Armature_001/Skeleton3D" index="3" unique_id=828988069]
+material_override = ExtResource("24_3h3om")
+
+[node name="WingL_001" parent="Deltarune/Deltarune Armature_001/Skeleton3D" index="4" unique_id=2098354190]
+material_override = ExtResource("24_3h3om")
+
+[node name="WingR_001" parent="Deltarune/Deltarune Armature_001/Skeleton3D" index="5" unique_id=403640951]
+material_override = ExtResource("24_3h3om")
+
+[node name="AnimationPlayer" parent="Deltarune" index="1" unique_id=703392140]
+autoplay = &"DeltaruneIdle_Crop"
+speed_scale = 0.6
+
+[editable path="Candle"]
+[editable path="Candle2"]
+[editable path="Candle3"]
+[editable path="Hammer Globe"]
+[editable path="Piano Group"]
+[editable path="Deltarune"]

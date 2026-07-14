@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bislj7qx0qcet"]
+
+[ext_resource type="Texture2D" uid="uid://ceuqn781d34ho" path="res://models/Candle/Textures/CandleMetal_BaseColor.png" id="1_by6yd"]
+[ext_resource type="Texture2D" uid="uid://trmpkpttj3ek" path="res://models/Candle/Textures/CandleMetal_Normal.png" id="2_doq2y"]
+[ext_resource type="Texture2D" uid="uid://chkfqq7ueq5b6" path="res://models/Candle/Textures/CandleMetal_Roughness.png" id="3_4lks5"]
+
+[resource]
+resource_name = "Light iron"
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+albedo_texture = ExtResource("1_by6yd")
+metallic = 0.86
+metallic_specular = 1.0
+roughness_texture = ExtResource("3_4lks5")
+normal_enabled = true
+normal_texture = ExtResource("2_doq2y")

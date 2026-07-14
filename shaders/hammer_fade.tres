@@ -1,0 +1,60 @@
+[gd_resource type="VisualShader" format=3 uid="uid://dmpe5sdqpu1y0"]
+
+[sub_resource type="Gradient" id="Gradient_in5el"]
+offsets = PackedFloat32Array(0, 0.4053398, 0.4393204, 1)
+colors = PackedColorArray(0.007843138, 0.003921569, 0.023529412, 1, 0.007843138, 0.003921569, 0.023529412, 1, 0.0203, 0.0203, 0.07, 1, 0.042480018, 0.038399998, 0.12, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_y3f5y"]
+gradient = SubResource("Gradient_in5el")
+width = 512
+height = 512
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0.043, 0)
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_jqxe5"]
+texture = SubResource("GradientTexture2D_y3f5y")
+texture_type = 1
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_in5el"]
+function = 31
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_y3f5y"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_exqrx"]
+parameter_name = "transparency"
+hint = 1
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_y3ohy"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_8ksu0"]
+default_input_values = [0, Vector2(0, 0)]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeClamp" id="VisualShaderNodeClamp_k8cec"]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_c675m"]
+default_input_values = [0, 0.0, 1, 10.0]
+operator = 2
+
+[resource]
+flags/depth_test_disabled = true
+flags/unshaded = true
+nodes/fragment/3/node = SubResource("VisualShaderNodeInput_y3ohy")
+nodes/fragment/3/position = Vector2(-920, 380)
+nodes/fragment/4/node = SubResource("VisualShaderNodeVectorDecompose_8ksu0")
+nodes/fragment/4/position = Vector2(-620, 380)
+nodes/fragment/7/node = SubResource("VisualShaderNodeClamp_k8cec")
+nodes/fragment/7/position = Vector2(-200, 380)
+nodes/fragment/8/node = SubResource("VisualShaderNodeFloatOp_c675m")
+nodes/fragment/8/position = Vector2(-420, 380)
+nodes/fragment/10/node = SubResource("VisualShaderNodeTexture_jqxe5")
+nodes/fragment/10/position = Vector2(-60, 40)
+nodes/fragment/11/node = SubResource("VisualShaderNodeFloatFunc_in5el")
+nodes/fragment/11/position = Vector2(-180, 580)
+nodes/fragment/12/node = SubResource("VisualShaderNodeFloatOp_y3f5y")
+nodes/fragment/12/position = Vector2(80, 460)
+nodes/fragment/13/node = SubResource("VisualShaderNodeFloatParameter_exqrx")
+nodes/fragment/13/position = Vector2(-520, 580)
+nodes/fragment/connections = PackedInt32Array(3, 0, 4, 0, 8, 0, 7, 0, 10, 0, 0, 0, 4, 0, 8, 0, 13, 0, 11, 0, 11, 0, 12, 1, 7, 0, 12, 0, 12, 0, 0, 1)

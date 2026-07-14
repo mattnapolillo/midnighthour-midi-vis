@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://84062p14l0ab"]
+
+[resource]
+resource_name = "WindowPane"
+transparency = 4
+cull_mode = 2
+albedo_color = Color(0.07361299, 0.0723342, 0.17103592, 0.7)
+roughness = 0.04090911
+emission_enabled = true
+emission = Color(0.40481666, 0.39501995, 0.48452926, 1)

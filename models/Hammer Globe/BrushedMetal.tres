@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b2c2g85jagv0l"]
+
+[ext_resource type="Texture2D" uid="uid://yxlfammcqyb4" path="res://models/Hammer Globe/Textures/BrushedMetal_Color.png" id="1_ugta7"]
+[ext_resource type="Texture2D" uid="uid://cyk4gpqvdmo28" path="res://models/Hammer Globe/Textures/BrushedMetal_Normal.png" id="2_ffsjk"]
+[ext_resource type="Texture2D" uid="uid://dkwauol12xg7d" path="res://models/Hammer Globe/Textures/BrushedMetal_Roughness.png" id="3_yog3y"]
+
+[resource]
+albedo_texture = ExtResource("1_ugta7")
+metallic = 1.0
+roughness_texture = ExtResource("3_yog3y")
+normal_enabled = true
+normal_texture = ExtResource("2_ffsjk")

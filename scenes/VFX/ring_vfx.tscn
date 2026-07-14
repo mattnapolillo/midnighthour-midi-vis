@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c4judmgi7jij6"]
+
+[ext_resource type="Material" uid="uid://c51q5cfe1etou" path="res://materials/particles/ring_particle.tres" id="1_2otgk"]
+[ext_resource type="Script" uid="uid://ca3r11wtlppov" path="res://scenes/VFX/ring_vfx.gd" id="1_u5p81"]
+
+[sub_resource type="Gradient" id="Gradient_8nyc2"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.6227848, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.24520597, 0.24520597, 0.24520597, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2otgk"]
+gradient = SubResource("Gradient_8nyc2")
+
+[sub_resource type="Curve" id="Curve_k1r33"]
+_data = [Vector2(0, 0), 0.0, 2.3910758, 0, 0, Vector2(1, 1), 0.37147012, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_u5p81"]
+curve = SubResource("Curve_k1r33")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_k1r33"]
+emission_shape = 3
+emission_box_extents = Vector3(60, 18, 1)
+gravity = Vector3(0, 0, 0)
+scale_min = 30.0
+scale_max = 40.0
+scale_curve = SubResource("CurveTexture_u5p81")
+color = Color(0.41055277, 0.7216692, 1.1285137, 1)
+color_ramp = SubResource("GradientTexture1D_2otgk")
+
+[sub_resource type="QuadMesh" id="QuadMesh_u5p81"]
+
+[node name="RingVFX" type="Node3D" unique_id=242916784]
+script = ExtResource("1_u5p81")
+
+[node name="Ring Particles" type="GPUParticles3D" parent="." unique_id=1173388668]
+material_override = ExtResource("1_2otgk")
+emitting = false
+amount = 1
+lifetime = 1.2
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_k1r33")
+draw_pass_1 = SubResource("QuadMesh_u5p81")
+
+[connection signal="finished" from="Ring Particles" to="." method="_on_ring_particles_1_finished"]

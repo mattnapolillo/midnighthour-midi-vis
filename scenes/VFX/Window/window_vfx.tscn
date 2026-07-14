@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://dpkh6ruc1jg8n"]
+
+[ext_resource type="PackedScene" uid="uid://biut3l1d4sesd" path="res://models/Window/Window.glb" id="1_dvnu0"]
+[ext_resource type="Script" uid="uid://psfnw4g8xev7" path="res://scenes/VFX/Window/window_vfx.gd" id="2_ueaeh"]
+[ext_resource type="Shader" uid="uid://dqo3nf183jj7h" path="res://scenes/VFX/Window/window_particle.tres" id="3_ueaeh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u01wh"]
+render_priority = 0
+shader = ExtResource("3_ueaeh")
+shader_parameter/alpha_min = 0.05
+shader_parameter/alpha_max = 0.5
+
+[sub_resource type="QuadMesh" id="QuadMesh_o5aim"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dvnu0"]
+render_priority = 0
+shader = ExtResource("3_ueaeh")
+shader_parameter/alpha_min = 0.05
+shader_parameter/alpha_max = 0.5
+
+[sub_resource type="Animation" id="Animation_dvnu0"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Window Scene:offset_direction:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_ueaeh"]
+resource_name = "window_idle_loop"
+length = 2.0000033
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Window Scene:offset_direction:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(3, 3, 3),
+"points": PackedFloat32Array(-0.6, -0.25, 0, 0.25, 0, 0.6, -0.25, 0, 0.25, 0, -0.6, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1, 2.0000033)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jxn4w"]
+_data = {
+&"RESET": SubResource("Animation_dvnu0"),
+&"window_idle_loop": SubResource("Animation_ueaeh")
+}
+
+[node name="WindowVFX" type="Node3D" unique_id=246173580]
+
+[node name="Window Scene" parent="." unique_id=1202007416 node_paths=PackedStringArray("window_particles") instance=ExtResource("1_dvnu0")]
+script = ExtResource("2_ueaeh")
+start_position = Vector3(0, 18.107, 0.282)
+offset_direction = Vector3(-1, -1, 0.1)
+window_particles = [NodePath("../WindowParticle1"), NodePath("../WindowParticle2"), NodePath("../WindowParticle3")]
+
+[node name="WindowParticle1" type="MeshInstance3D" parent="." unique_id=732163770]
+transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, -9.313226e-09, 18.106615, 0.2823563)
+material_override = SubResource("ShaderMaterial_u01wh")
+mesh = SubResource("QuadMesh_o5aim")
+
+[node name="WindowParticle2" type="MeshInstance3D" parent="." unique_id=844139977]
+transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, -9.313226e-09, 18.106615, 0.2823563)
+material_override = SubResource("ShaderMaterial_dvnu0")
+mesh = SubResource("QuadMesh_o5aim")
+
+[node name="WindowParticle3" type="MeshInstance3D" parent="." unique_id=975658456]
+transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, -9.313226e-09, 18.106615, 0.2823563)
+material_override = SubResource("ShaderMaterial_dvnu0")
+mesh = SubResource("QuadMesh_o5aim")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1139725137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17.08112, 46.310905)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=396002453]
+libraries/ = SubResource("AnimationLibrary_jxn4w")
+autoplay = &"window_idle_loop"
+speed_scale = 0.1
+
+[editable path="Window Scene"]

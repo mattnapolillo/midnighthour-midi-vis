@@ -1,0 +1,66 @@
+[gd_resource type="VisualShader" format=3 uid="uid://dqo3nf183jj7h"]
+
+[ext_resource type="Texture2D" uid="uid://b747bqa3mvfbq" path="res://textures/WindowParticle.png" id="1_lkeoj"]
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_c6urg"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_c6urg"]
+parameter_name = "alpha_min"
+default_value_enabled = true
+default_value = 0.01
+
+[sub_resource type="VisualShaderNodeRemap" id="VisualShaderNodeRemap_lkeoj"]
+default_input_values = [1, -1.0, 2, 1.0, 3, 0.0, 4, 1.0]
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_lkeoj"]
+constant = 1.5
+
+[sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_lkeoj"]
+constant = Color(0.64356613, 0.61909413, 1.353256, 1)
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_c6urg"]
+texture = ExtResource("1_lkeoj")
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_os4oo"]
+function = 0
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_ed52n"]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_8c3vn"]
+operator = 3
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_lkeoj"]
+parameter_name = "alpha_max"
+default_value_enabled = true
+default_value = 0.8
+
+[resource]
+modes/blend = 1
+modes/depth_draw = 2
+modes/specular = 2
+flags/depth_test_disabled = true
+flags/unshaded = true
+nodes/fragment/0/position = Vector2(380, 340)
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_c6urg")
+nodes/fragment/2/position = Vector2(-260, 120)
+nodes/fragment/3/node = SubResource("VisualShaderNodeFloatFunc_os4oo")
+nodes/fragment/3/position = Vector2(-520, 460)
+nodes/fragment/4/node = SubResource("VisualShaderNodeInput_ed52n")
+nodes/fragment/4/position = Vector2(-1080, 460)
+nodes/fragment/5/node = SubResource("VisualShaderNodeFloatOp_8c3vn")
+nodes/fragment/5/position = Vector2(-740, 460)
+nodes/fragment/8/node = SubResource("VisualShaderNodeFloatParameter_lkeoj")
+nodes/fragment/8/position = Vector2(-380, 900)
+nodes/fragment/11/node = SubResource("VisualShaderNodeVectorOp_c6urg")
+nodes/fragment/11/position = Vector2(60, 40)
+nodes/fragment/14/node = SubResource("VisualShaderNodeFloatParameter_c6urg")
+nodes/fragment/14/position = Vector2(-380, 660)
+nodes/fragment/16/node = SubResource("VisualShaderNodeRemap_lkeoj")
+nodes/fragment/16/position = Vector2(40, 460)
+nodes/fragment/17/node = SubResource("VisualShaderNodeFloatConstant_lkeoj")
+nodes/fragment/17/position = Vector2(-980, 580)
+nodes/fragment/18/node = SubResource("VisualShaderNodeColorConstant_lkeoj")
+nodes/fragment/18/position = Vector2(-200, -20)
+nodes/fragment/connections = PackedInt32Array(4, 0, 5, 0, 5, 0, 3, 0, 2, 0, 11, 1, 11, 0, 0, 0, 14, 0, 16, 3, 8, 0, 16, 4, 3, 0, 16, 0, 16, 0, 0, 1, 17, 0, 5, 1, 18, 0, 11, 0)

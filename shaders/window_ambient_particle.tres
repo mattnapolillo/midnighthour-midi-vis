@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d13yqxy4v1xm5"]
+
+[ext_resource type="Texture2D" uid="uid://b747bqa3mvfbq" path="res://textures/WindowParticle.png" id="1_mrebn"]
+
+[resource]
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1.0497143, 1.0229875, 1.8247963, 1)
+albedo_texture = ExtResource("1_mrebn")
+proximity_fade_distance = 0.01
+distance_fade_mode = 1
+distance_fade_max_distance = 20.0

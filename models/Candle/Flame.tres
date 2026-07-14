@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cunmhnlpiiwyd"]
+
+[resource]
+resource_name = "Flame"
+blend_mode = 1
+shading_mode = 0
+specular_mode = 2
+albedo_color = Color(3.5629182, 2.2220592, 1.1966968, 1)

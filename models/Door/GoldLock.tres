@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dx8fn7jfqqk4m"]
+
+[resource]
+resource_name = "GoldLock"
+cull_mode = 2
+albedo_color = Color(0.9063433, 0.81068164, 0.49398017, 1)
+metallic = 1.0
+roughness = 0.5

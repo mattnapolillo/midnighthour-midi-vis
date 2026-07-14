@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dvh10xry4dehi"]
+
+[resource]
+transparency = 1
+depth_draw_mode = 1
+albedo_color = Color(0, 0, 0, 0.50980395)
+roughness = 0.5
+backlight_enabled = true
+backlight = Color(0.38250017, 0.35000002, 1, 1)

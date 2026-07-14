@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dalpc8pabtsvt"]
+
+[ext_resource type="Texture2D" uid="uid://c2uewysqu1yb8" path="res://models/Piano/Book/BookCover_BaseColor.png" id="1_wlaah"]
+[ext_resource type="Texture2D" uid="uid://c6igejm7kf2a8" path="res://models/Piano/Book/BookCover_Metallic.png" id="2_ih0su"]
+[ext_resource type="Texture2D" uid="uid://id8qqygjjahb" path="res://models/Piano/Book/BookCover_Normal.png" id="3_pklq0"]
+[ext_resource type="Texture2D" uid="uid://befdmbu35ql0m" path="res://models/Piano/Book/BookCover_Roughness.png" id="4_kxv8n"]
+
+[resource]
+albedo_texture = ExtResource("1_wlaah")
+metallic = 1.0
+metallic_texture = ExtResource("2_ih0su")
+roughness_texture = ExtResource("4_kxv8n")
+emission_enabled = true
+emission_energy_multiplier = 0.1
+emission_texture = ExtResource("1_wlaah")
+normal_enabled = true
+normal_texture = ExtResource("3_pklq0")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ccg7n0hbqj1xt"]
+
+[ext_resource type="Script" uid="uid://cgl6cyltfnm20" path="res://scripts/midi_load_sample.gd" id="1_3ya1b"]
+
+[node name="Node3D" type="Node3D" unique_id=671244978]
+script = ExtResource("1_3ya1b")

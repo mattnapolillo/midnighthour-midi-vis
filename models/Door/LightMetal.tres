@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cy7me7uefiulf"]
+
+[resource]
+resource_name = "LightMetal"
+cull_mode = 2
+albedo_color = Color(0.73553807, 0.73553807, 0.73553807, 1)
+metallic = 1.0
+roughness = 0.354545
